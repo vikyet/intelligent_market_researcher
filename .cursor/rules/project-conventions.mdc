@@ -1,0 +1,23 @@
+---
+description: Project conventions and instructions for Intelligent Market Researcher
+alwaysApply: true
+---
+
+# Intelligent Market Researcher – Cursor Instructions
+
+## Project overview
+- **Stack**: Python, LangGraph, LangChain (OpenAI), Tavily, Streamlit. Env via `.env` and `python-dotenv`.
+- **Entry points**: `app.py` (Streamlit UI), `main.py` (CLI). The main agent lives in `src/agent/agent.py`.
+
+## Code and structure
+- Prefer `src/agent/` for agent, tools, and graph logic. Keep `app.py` and `main.py` thin (env load + invoke).
+- Use type hints and `TypedDict` for graph state. Load secrets from environment only (no hardcoded keys).
+- When adding features that change behavior, APIs, or setup: **update README.md** (setup, run instructions, architecture, or data-flow sections as needed).
+
+## README maintenance
+- **When to update README**: Adding/changing env vars, new entry points, new nodes or tools, or non-obvious logic. Keep "Architecture", "Data flow", and "Getting started" in sync with the code.
+- Use **Mermaid** in README for architecture and data-flow diagrams where it helps (state machine, request flow, component diagram). Prefer updating existing diagrams over adding redundant ones.
+
+## Style and dependencies
+- Use existing patterns: `load_dotenv()` at app entry; tools in `src/agent/tools.py`; agent state and graph in `src/agent/agent.py`.
+- When adding dependencies, add them to `requirements.txt` with a version constraint; keep `langchain-core>=0.3.72,<1.0.0` for compatibility.
